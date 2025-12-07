@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel FF Andrroid</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background-color: #181818;
+      color: white;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+    }
+    h1, p {
+      font-size: 24px;
+    }
+    .container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      flex-direction: column;
+    }
+    button {
+      background-color: #ff0033;
+      color: white;
+      border: none;
+      padding: 15px 40px;
+      font-size: 20px;
+      margin: 10px;
+      cursor: pointer;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+    }
+    button:hover {
+      background-color: #ff4d4d;
+    }
+    input {
+      padding: 12px;
+      font-size: 20px;
+      border-radius: 8px;
+      border: 1px solid #333;
+      background-color: #333;
+      color: white;
+      margin: 10px 0;
+      width: 250px;
+    }
+    .loading {
+      font-size: 18px;
+      color: #ff0033;
+    }
+    .android-theme {
+      background-color: #1d1d1d;
+      border-radius: 10px;
+      padding: 30px;
+      width: 320px;
+      margin: 0 auto;
+      box-shadow: 0 0 15px rgba(255, 0, 51, 0.6);
+    }
+    .error {
+      color: red;
+      font-size: 18px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- First Page: Enter Username -->
+    <div id="page1" class="android-theme">
+      <h1>Enter your Username</h1>
+      <input type="text" id="username" placeholder="Username" />
+      <h1>Enter your Password</h1>
+      <input type="password" id="password" placeholder="Password" />
+      <label>
+        <input type="checkbox" id="rememberMe" /> Remember Me
+      </label>
+      <button onclick="login()">Login</button>
+      <p id="errorMessage" class="error" style="display: none;">You have entered a wrong username or password. Please buy from the official dealer Subhan FF panel.</p>
+    </div>
+
+    <!-- Second Page: Fake Loading Animation -->
+    <div id="loading" class="android-theme" style="display:none;">
+      <h1 class="loading">Please wait...</h1>
+      <p class="loading">Connecting to the panel...</p>
+    </div>
+
+    <!-- Aimbot Enable/Disable -->
+    <div id="aimbotPanel" class="android-theme" style="display:none;">
+      <h1>Aimbot Panel</h1>
+      <button onclick="toggleAimbot('enable')">Aimbot Enable</button>
+      <button onclick="toggleAimbot('disable')">Aimbot Disable</button>
+    </div>
+
+    <!-- Result Message -->
+    <div id="result" class="android-theme" style="display:none;">
+      <h1 id="resultMessage"></h1>
+      <button onclick="goBackToAimbotPanel()">Go Back to Aimbot Panel</button>
+    </div>
+  </div>
+
+  <script>
+    // Check if the user is remembered
+    window.onload = function() {
+      const storedUsername = localStorage.getItem('username');
+      const storedPassword = localStorage.getItem('password');
+      if (storedUsername && storedPassword) {
+        document.getElementById('username').value = storedUsername;
+        document.getElementById('password').value = storedPassword;
+        document.getElementById('rememberMe').checked = true;
+      }
+    };
+
+    function login() {
+      const username = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
+      const rememberMe = document.getElementById('rememberMe').checked;
+
+      // Fake credentials check (username: nexus, password: subhan)
+      if (username === 'nexus' && password === 'subhan') {
+        if (rememberMe) {
+          localStorage.setItem('username', username);
+          localStorage.setItem('password', password);
+        }
+        document.getElementById('page1').style.display = 'none';
+        document.getElementById('loading').style.display = 'block';
+        setTimeout(() => {
+          document.getElementById('loading').style.display = 'none';
+          document.getElementById('aimbotPanel').style.display = 'block';
+        }, 3000); // Fake loading time
+      } else {
+        document.getElementById('errorMessage').style.display = 'block';
+      }
+    }
+
+    function toggleAimbot(action) {
+      document.getElementById('aimbotPanel').style.display = 'none';
+      document.getElementById('loading').style.display = 'block';
+
+      setTimeout(() => {
+        document.getElementById('loading').style.display = 'none';
+        document.getElementById('result').style.display = 'block';
+        const resultMessage = action === 'enable' ? 'Aimbot Enabled' : 'Aimbot Disabled';
+        document.getElementById('resultMessage').innerText = `Please wait... ${resultMessage}`;
+      }, 3000); // Fake connecting time
+    }
+
+    function goBackToAimbotPanel() {
+      document.getElementById('result').style.display = 'none';
+      document.getElementById('aimbotPanel').style.display = 'block';
+    }
+  </script>
+</body>
+</html>
